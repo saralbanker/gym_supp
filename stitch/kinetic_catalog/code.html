@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#131313",
+                        "secondary-fixed-dim": "#d6d4d3",
+                        "on-secondary": "#525151",
+                        "on-surface": "#ffffff",
+                        "secondary": "#e5e2e1",
+                        "primary-dim": "#c7ef00",
+                        "on-primary-container": "#4c5d00",
+                        "on-tertiary-container": "#250400",
+                        "inverse-surface": "#fcf9f8",
+                        "primary-fixed": "#d1fc00",
+                        "surface-container": "#1a1a1a",
+                        "error-dim": "#d53d18",
+                        "outline": "#767575",
+                        "surface-bright": "#2c2c2c",
+                        "on-secondary-fixed": "#403f3f",
+                        "surface-dim": "#0e0e0e",
+                        "on-primary": "#546600",
+                        "on-primary-fixed": "#3c4a00",
+                        "outline-variant": "#484847",
+                        "tertiary-fixed": "#ff9475",
+                        "error-container": "#b92902",
+                        "on-primary-fixed-variant": "#556800",
+                        "surface-container-highest": "#262626",
+                        "surface-container-high": "#20201f",
+                        "on-tertiary-fixed-variant": "#6f1a00",
+                        "on-surface-variant": "#adaaaa",
+                        "background": "#0e0e0e",
+                        "on-tertiary": "#430c00",
+                        "surface-tint": "#f4ffc6",
+                        "tertiary-fixed-dim": "#ff7d57",
+                        "surface-variant": "#262626",
+                        "tertiary": "#ff734a",
+                        "on-error": "#450900",
+                        "primary-fixed-dim": "#c4ec00",
+                        "on-secondary-container": "#d2d0cf",
+                        "on-error-container": "#ffd2c8",
+                        "inverse-primary": "#546600",
+                        "on-tertiary-fixed": "#340800",
+                        "secondary-container": "#474746",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-container": "#ff5722",
+                        "on-background": "#ffffff",
+                        "tertiary-dim": "#ff734a",
+                        "primary-container": "#d1fc00",
+                        "inverse-on-surface": "#565555",
+                        "primary": "#f4ffc6",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "secondary-dim": "#d6d4d3",
+                        "error": "#ff7351",
+                        "surface": "#0e0e0e"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #f4ffc6 0%, #d1fc00 100%);
+        }
+        .text-shadow-sm {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800/50 shadow-2xl shadow-black/50 flex justify-between items-center px-8 py-4">
+<div class="text-2xl font-black italic text-[#D4FF00] tracking-tighter font-['Inter'] uppercase">KINETIC</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Inter'] font-black tracking-tighter uppercase text-zinc-400 hover:text-zinc-100 transition-colors" href="#">Pre-Workout</a>
+<a class="font-['Inter'] font-black tracking-tighter uppercase text-zinc-400 hover:text-zinc-100 transition-colors" href="#">Protein</a>
+<a class="font-['Inter'] font-black tracking-tighter uppercase text-zinc-400 hover:text-zinc-100 transition-colors" href="#">Amino Acids</a>
+<a class="font-['Inter'] font-black tracking-tighter uppercase text-zinc-400 hover:text-zinc-100 transition-colors" href="#">Recovery</a>
+<a class="font-['Inter'] font-black tracking-tighter uppercase text-[#D4FF00] border-b-2 border-[#D4FF00] pb-1" href="#">Supplements</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#D4FF00] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-[#D4FF00] hover:scale-110 transition-transform relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-tertiary text-on-tertiary text-[10px] font-bold px-1 rounded-full">2</span>
+</button>
+<button class="text-[#D4FF00] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-zinc-900 border-r border-zinc-800 overflow-y-auto hidden md:block z-40">
+<div class="p-8">
+<div class="mb-10">
+<h2 class="font-['Inter'] font-bold uppercase tracking-widest text-[10px] text-zinc-500 mb-2">REFINE SEARCH</h2>
+<p class="text-[11px] text-zinc-600 font-medium">Precision selection</p>
+</div>
+<nav class="space-y-2">
+<button class="w-full flex items-center gap-3 bg-zinc-800 text-[#D4FF00] px-4 py-3 rounded-md font-['Inter'] font-bold uppercase tracking-widest text-[10px] hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span>Filters</span>
+</button>
+<button class="w-full flex items-center gap-3 text-zinc-500 px-4 py-3 hover:bg-zinc-800/50 font-['Inter'] font-bold uppercase tracking-widest text-[10px] hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Price Range</span>
+</button>
+<button class="w-full flex items-center gap-3 text-zinc-500 px-4 py-3 hover:bg-zinc-800/50 font-['Inter'] font-bold uppercase tracking-widest text-[10px] hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span>Ingredients</span>
+</button>
+<button class="w-full flex items-center gap-3 text-zinc-500 px-4 py-3 hover:bg-zinc-800/50 font-['Inter'] font-bold uppercase tracking-widest text-[10px] hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span>Goal</span>
+</button>
+<button class="w-full flex items-center gap-3 text-zinc-500 px-4 py-3 hover:bg-zinc-800/50 font-['Inter'] font-bold uppercase tracking-widest text-[10px] hover:translate-x-1 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span>Brand</span>
+</button>
+</nav>
+<div class="mt-12 space-y-8">
+<div>
+<h3 class="font-['Inter'] font-bold uppercase tracking-widest text-[10px] text-zinc-400 mb-4">Categories</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded-sm bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs text-zinc-400 group-hover:text-zinc-100">Protein</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded-sm bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs text-zinc-400 group-hover:text-zinc-100">Amino Acids</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded-sm bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs text-zinc-400 group-hover:text-zinc-100">Recovery</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-['Inter'] font-bold uppercase tracking-widest text-[10px] text-zinc-400 mb-4">Goal</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary text-on-primary-fixed text-[10px] font-bold uppercase rounded-sm">Bulking</span>
+<span class="px-3 py-1 bg-zinc-800 text-zinc-400 text-[10px] font-bold uppercase rounded-sm hover:bg-zinc-700 cursor-pointer transition-colors">Cutting</span>
+<span class="px-3 py-1 bg-zinc-800 text-zinc-400 text-[10px] font-bold uppercase rounded-sm hover:bg-zinc-700 cursor-pointer transition-colors">Focus</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-24 pb-20 px-4 md:px-12">
+<header class="mb-16">
+<div class="inline-block bg-primary px-2 py-1 mb-4">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-on-primary-fixed">Pro-Grade Formulation</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-black italic tracking-tighter uppercase leading-[0.9] mb-6">
+                Engineered<br/><span class="text-primary-dim">Performance.</span>
+</h1>
+<p class="max-w-xl text-secondary-fixed text-sm md:text-base leading-relaxed opacity-80">
+                The high-performance manuscript for elite athletes. Every milligram is calculated. Every ingredient is lab-tested. Kinetic is the editorial of human optimization.
+            </p>
+</header>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
+<!-- Card 1: Kinetic Whey Chocolate -->
+<div class="group relative flex flex-col">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic Whey Chocolate" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Premium black supplement tub of whey protein powder on a dark industrial stone surface with harsh cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzjp7gv9LB-ubbe8Bkl45NoQyrePYkoJh12cYc2BnJ-r23_MU_lStWEZ3SYP5AYqXZreKLqWmSwa2MMw-eoyvkcgk_JQdxd91-kPJDD8kRVO5gRh30OtNvUmaREntedaljCFCIsA-5pSp8LsfqVWfe5Ft5-cT1e1Am9ob5W-zYVuQkEtjGPfI-eXWGjLUZkyOrJU2jr5cEZrZNrP0_cILsKWe50EsxPH4tjCO7xSPTS1ya16TfOj3_WVA4H75ujlj2eRXBEASv8WWH"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary-fixed text-[10px] font-bold uppercase px-2 py-1 tracking-widest">Bestseller</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic Whey (Chocolate)</h3>
+<span class="font-headline font-bold text-primary">$64.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.9</span>
+</div>
+<span>25G Protein</span>
+<span>5.5G BCAA</span>
+</div>
+</div>
+<!-- Card 2: Kinetic Whey Vanilla -->
+<div class="group relative flex flex-col mt-8 md:mt-0">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic Whey Vanilla" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Clean minimalist shot of a white protein powder tub with elegant typography on a dark charcoal background with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwdoxQoFDFW1b7Q4PiymaPtFjTyIvyFS7j5pUt86zvwaP62pN7aCjgzcfVaZx4nkouiU580_N10VvFdul9hImfJke-ehX5zFet6AIME6N5KiSX3mPySNw24VpBIUIgloRjS_ULvMC_gFUrFawAaxNOzWScnnjCQqcRh0dtLa7F17J3XCuJlEwS0ZCrAhraMxPmsXdhMjhkhTpKD9DCmyvCuMV7H8qakqFHkHnC2uY2lt71fY64-Ih94tmKQP1sY0pcQxYQPar1trtI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic Whey (Vanilla)</h3>
+<span class="font-headline font-bold text-primary">$64.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.8</span>
+</div>
+<span>25G Protein</span>
+<span>Isolate Blend</span>
+</div>
+</div>
+<!-- Card 3: Kinetic Creatine HCL -->
+<div class="group relative flex flex-col">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic Creatine HCL" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Small matte black container of creatine powder with lime green accent branding, macro shot with sharp focus on labels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7TEznK5urO1TehU5fwSsIKQXkSNR6xYDQ808kA0AGUrsS1JqzwK8-mHen2fMqLl48YK9RCYnsEnv0z9YC_DznSnckcOqK7jBqnnydsZ1kLUbpKvZpEproecDFveQQ19v7L5KTWC9fWxkjTDA1iQA4MI9vh0mZShHSzKBPw0Wv6ad2pHZk6za971_pMr8lu_VAgG9g8HLz6SD2A8-Qf84ouNQbZPLetiTN6CXlVCJpKETABgBbSybiSpKs8evhvXLKv5CAmePHkCV0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic Creatine HCL</h3>
+<span class="font-headline font-bold text-primary">$38.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">5.0</span>
+</div>
+<span>Micro-Dose</span>
+<span>No Bloat</span>
+</div>
+</div>
+<!-- Card 4: Kinetic Pre-Workout -->
+<div class="group relative flex flex-col mt-8 md:mt-0">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic Pre-Workout" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Dramatically lit pre-workout tub with water droplets, vibrant green and black aesthetic, dark gym background in soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkvVjnnfg-fDueCtT5YfzkwQuHg3p3htFptzPq7C0LMfw1mg1XU1qNKfHlYnxLMCMOcHoU5mkzZHnzaTxt9y3vcUMlJb29-CB4r_XNNafavhUN1RK-uwoS5rdaHQJXZeZKi9ocG-9bU-VGI4ipMFylIXSAHU-kSe6sDFdTCfQelm0f6OhwN9gvOxFZu4PcW5AjyuGgU_voZTWZCI7zsb4urxwMldxcXXLk2C0IYxjJ_GdMl_7WQM-SWv6t9QZDk6nbudY3FqWmMQtJ"/>
+<div class="absolute top-4 right-4">
+<span class="bg-tertiary text-on-tertiary text-[10px] font-bold uppercase px-2 py-1 tracking-widest">New Flavor</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic Pre (Sour Apple)</h3>
+<span class="font-headline font-bold text-primary">$49.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.7</span>
+</div>
+<span>350MG Caffeine</span>
+<span>Nitric Oxide</span>
+</div>
+</div>
+<!-- Card 5: Kinetic BCAA -->
+<div class="group relative flex flex-col">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic BCAA" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Aesthetic shot of a supplement container next to a cold shaker bottle with ice, high contrast lighting on a metallic surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtqvZqbpSk15Z5o-mici-nDQ-UUAdEas0KWOLMtzLGJNka4G-rsQgGsfVC-n4wSivuhDpsp1T1fNi1NKoT4XR3rZqhBw2ur8hg1FeRSeauzt6Wi0IuEshKf9qHkLO_yF_TAcjY0gNf0BNOQL45QbfDmzq2O4Cx0DiejhzJKoHEtDwbebNCfRTFHW3vKcr5XJ4yu03SWpnKghgcCjREdYCNZ-iREXSBhg3-72vEnyhtYbCHNDkUwwGxaV123UzUR1I3DgSq5kaQtj6q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic BCAA Recovery</h3>
+<span class="font-headline font-bold text-primary">$32.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.9</span>
+</div>
+<span>2:1:1 Ratio</span>
+<span>Electrolytes</span>
+</div>
+</div>
+<!-- Card 6: Kinetic ZMA -->
+<div class="group relative flex flex-col mt-8 md:mt-0">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic ZMA" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Amber glass supplement bottle with minimal black label, soft top-down lighting, sophisticated apothecary aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxmlgiBwrdeOIPm1yXtLx3uagzB5IuOke8MfT2rnWuDs-1qX5WCBXV74-Qjl2h62atxgKHsWuGijzxMkKZ_CApuM_G5Z6rXs_yWjJSTlFPEGp-l-v_Gi9vD6Pyynh0iDvAi84uOi_j9dxJtZcatUfhwmlmQD84PRX0N0fm-7C8KIMIUK7pmwwZ4uOKSYSuIHujWVhsviWLJv7qykOAM-ePfJxMC0calTQwiks5f4uaAj4B8xq8C1IzonZeQvUTxfMXi0keUK2HudQu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic ZMA</h3>
+<span class="font-headline font-bold text-primary">$24.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.8</span>
+</div>
+<span>Deep Sleep</span>
+<span>Test Support</span>
+</div>
+</div>
+<!-- Card 7: Kinetic Glutamine -->
+<div class="group relative flex flex-col">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden relative mb-4">
+<img alt="Kinetic Glutamine" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="Pure white powder textured shot with a black supplement tub partially visible, sharp focus on powder granules, laboratory style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPi6RVarSn7YngcrnUEKLWH_4_YdHDp_gMAWGylAgHkbGQ_2G2uIqXC7B21piL7YPA2C1WMURrTQFCQLP0m8yeUqnNEbdC64De1aC1LEO-jn0FRAaAQgFw0MFto_HlCS1Een6wrPkIfZNF7Nfy7Ypp5597UOYDnRE--SVd-twVqSU8OXq9Z1FKL35qbS7Nm1rmbSVv2bhx0xjJpwAdxc7rN5opyMeDLSXcF2IeRczjj7uEC1guu0UEx3vU9CK64d76Rq5iWzB__Z-2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<button class="w-full bg-gradient-primary py-3 text-on-primary-fixed font-headline font-black uppercase text-xs tracking-widest active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline text-lg font-black uppercase tracking-tight group-hover:text-primary transition-colors">Kinetic Glutamine</h3>
+<span class="font-headline font-bold text-primary">$29.00</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-label font-medium text-zinc-500 uppercase tracking-widest">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface">4.9</span>
+</div>
+<span>Pure L-Glut</span>
+<span>Gut Health</span>
+</div>
+</div>
+<!-- CTA Card -->
+<div class="relative aspect-[4/5] bg-zinc-900 overflow-hidden flex flex-col items-center justify-center text-center p-8 border border-zinc-800 group hover:border-primary/50 transition-colors">
+<div class="absolute inset-0 opacity-10">
+<img class="w-full h-full object-cover" data-alt="Action shot of a sweaty athlete lifting heavy weights in a dark gym, high grain texture, high contrast black and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKdEH1ZOd_OLnh4SM7sZvI-3oQNLtb7jInEvl4cZqaA_U7Z0icapJEocgEteOUII8qZoGlPQcWRdNhigxCrOcAYdSYP_dweW0yV1q29ZQ3VfbMgRdA4iKfF_IsctS6sSqsJWEi5_LzOj-w3rVs9re73nuMLrLEVWzp0ks131LC_bvkCf6-9-BtVYsmblkNJ4dqBcl1NylvyjNRdsy9rwiLMExkMGeo8EbA9r6ZPEG7OPmuNNaLq6dllfBbZ9gfCn_3ie5Y-oCgude7"/>
+</div>
+<h3 class="font-headline text-2xl font-black uppercase italic tracking-tighter mb-4 z-10">Build Your<br/>Own Bundle</h3>
+<p class="text-xs text-zinc-500 mb-8 z-10 leading-relaxed uppercase tracking-widest">Combine 3+ products and save 20% instantly. Engineered for your specific goal.</p>
+<button class="px-8 py-3 border border-primary text-primary text-[10px] font-black uppercase tracking-[0.2em] hover:bg-primary hover:text-on-primary-fixed transition-all z-10">Configure Now</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-zinc-900 w-full pt-24 pb-12">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-2">
+<div class="text-4xl font-black text-zinc-800 mb-8 font-['Inter'] uppercase italic">KINETIC</div>
+<p class="max-w-sm font-['Manrope'] text-sm tracking-normal text-zinc-500 leading-relaxed">
+                    A research-backed editorial of human performance. We don't just make supplements; we engineer the manuscripts of physical dominance.
+                </p>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6">Explore</h4>
+<ul class="space-y-4">
+<li><a class="font-['Manrope'] text-sm tracking-normal text-zinc-500 hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Shipping Info</a></li>
+<li><a class="font-['Manrope'] text-sm tracking-normal text-zinc-500 hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Returns</a></li>
+<li><a class="font-['Manrope'] text-sm tracking-normal text-zinc-500 hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Contact</a></li>
+<li><a class="font-['Manrope'] text-sm tracking-normal text-zinc-500 hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Lab Reports</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="font-['Manrope'] text-sm tracking-normal text-[#D4FF00] hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Privacy Policy</a></li>
+<li><a class="font-['Manrope'] text-sm tracking-normal text-zinc-500 hover:text-zinc-100 transition-colors underline decoration-[#D4FF00] underline-offset-4" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-24 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-['Manrope'] text-xs tracking-normal text-zinc-600 uppercase">© 2024 KINETIC EDITORIAL. ENGINEERED FOR PERFORMANCE.</p>
+<div class="flex gap-6">
+<a class="text-zinc-600 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">brand_awareness</span></a>
+<a class="text-zinc-600 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">analytics</span></a>
+<a class="text-zinc-600 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">precision_manufacturing</span></a>
+</div>
+</div>
+</footer>
+<!-- Floating Action Button (Only on Home/Dashboard) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-gradient-primary rounded-full shadow-2xl flex items-center justify-center text-on-primary-fixed active:scale-90 transition-transform group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="absolute right-full mr-4 bg-zinc-900 text-white text-[10px] font-bold uppercase py-2 px-4 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                Supplement Guide
+            </div>
+</button>
+</div>
+</body></html>
